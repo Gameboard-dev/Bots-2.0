@@ -15,7 +15,7 @@ from .constants import ITEM_TYPE, ROOM_AREAS, ROOM_SPOTS, SAFE_MESSAGES, RoomSpo
 from .games import SledRacing
 
 if TYPE_CHECKING:
-    from houdini.plugins.bots import BotPlugin
+    from .bots import BotPlugin
 
 class FakeWriter:
     def get_extra_info(self, _):
@@ -290,7 +290,7 @@ class PenguinBot(Penguin):
         """Randomly assigns a new position to the bot in the room."""
         self.random_position_in_room(ROOM_AREAS[self.room.id])
 
-    def random_position_in_room(self, points: List[Tuple[int, int]]): # This treats the polygon (formed by the room’s boundaries) as being made up of multiple triangles for unpredictable positioning.
+    def random_position_in_room(self, points: List[Tuple[int, int]]): # This treats the polygon (formed by the roomï¿½s boundaries) as being made up of multiple triangles for unpredictable positioning.
         """Generates a random position within the room area."""
         triangles = [(points[0], a, b) for a, b in itertools.pairwise(points[1:])]
         triangles_areas = [self.area_of_triangle(t) for t in triangles]
